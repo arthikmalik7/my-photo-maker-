@@ -1,0 +1,28 @@
+name: Make Framed Photo
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Pillow
+        run: pip install Pillow
+
+      - name: Run Python script
+        run: python make_image.py
+
+      - name: Upload result image
+        uses: actions/upload-artifact@v4
+        with:
+          name: my-framed-photo
+          path: output.png
